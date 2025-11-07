@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Ticket, PieChart, HelpCircle, BarChart3, Settings } from "lucide-react"
+import { Ticket, PieChart, HelpCircle, BarChart3, Settings, Users } from "lucide-react"
 import Dashboard from "@/components/dashboard"
 import TicketsPage from "@/components/tickets"
 import SurveysPage from "@/components/surveys"
 import FAQPage from "@/components/faq"
 import Profile from "@/components/profile"
+import Extracurricular from "@/components/extracurricular" // ✅ qo‘shildi
 
 export default function Home() {
   const [user, setUser] = useState<any>(null)
@@ -20,7 +21,7 @@ export default function Home() {
         tg.ready()
         tg.expand()
 
-        // Get user data from Telegram
+        // Telegram foydalanuvchi ma’lumotlarini olish
         const userData = tg.initDataUnsafe?.user
         if (userData) {
           setUser(userData)
@@ -50,7 +51,8 @@ export default function Home() {
       {/* Main Content */}
       <main className="max-w-2xl mx-auto px-4 py-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-5 mb-6 bg-muted/50">
+          {/* 🔹 Tabs navigation */}
+          <TabsList className="grid w-full grid-cols-6 mb-6 bg-muted/50">
             <TabsTrigger value="dashboard" className="text-xs sm:text-sm">
               <BarChart3 className="w-4 h-4 mr-1" />
               <span className="hidden sm:inline">Dashboard</span>
@@ -67,12 +69,17 @@ export default function Home() {
               <HelpCircle className="w-4 h-4 mr-1" />
               <span className="hidden sm:inline">FAQ</span>
             </TabsTrigger>
+            <TabsTrigger value="clubs" className="text-xs sm:text-sm"> {/* ✅ Yangi tab */}
+              <Users className="w-4 h-4 mr-1" />
+              <span className="hidden sm:inline">Clubs</span>
+            </TabsTrigger>
             <TabsTrigger value="profile" className="text-xs sm:text-sm">
               <Settings className="w-4 h-4 mr-1" />
               <span className="hidden sm:inline">Profile</span>
             </TabsTrigger>
           </TabsList>
 
+          {/* 🔹 Tabs contents */}
           <TabsContent value="dashboard" className="space-y-4">
             <Dashboard userId={user?.id} />
           </TabsContent>
@@ -87,6 +94,10 @@ export default function Home() {
 
           <TabsContent value="faq" className="space-y-4">
             <FAQPage />
+          </TabsContent>
+
+          <TabsContent value="clubs" className="space-y-4"> {/* ✅ Yangi Clubs bo‘limi */}
+            <Extracurricular />
           </TabsContent>
 
           <TabsContent value="profile" className="space-y-4">
